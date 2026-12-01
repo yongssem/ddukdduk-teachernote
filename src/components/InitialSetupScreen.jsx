@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import UpdateHistory from './UpdateHistory';
 
 export default function InitialSetupScreen({ onComplete }) {
   const [school, setSchool] = useState('');
@@ -36,6 +37,7 @@ export default function InitialSetupScreen({ onComplete }) {
           <p className="text-4xl">📋</p>
           <h1 className="text-xl font-bold text-text">뚝딱교담수첩</h1>
           <p className="text-sm text-muted">교담(전담) 교사를 위한<br/>학생 누가기록 앱</p>
+          <UpdateHistory />
           <div className="bg-tag-growth/30 rounded-[16px] p-3 text-xs text-left text-text">
             <p className="font-bold mb-1">중요 안내</p>
             <p>데이터는 <b>이 브라우저에만</b> 저장됩니다.</p>
