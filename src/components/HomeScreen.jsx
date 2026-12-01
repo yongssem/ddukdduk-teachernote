@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { todayStr, getSubjectColor } from '../utils/store';
 import Modal from './Modal';
+import UpdateHistory from './UpdateHistory';
 
 export default function HomeScreen({ data, onSave, onNavigate }) {
   const [showAddClass, setShowAddClass] = useState(false);
@@ -62,26 +63,31 @@ export default function HomeScreen({ data, onSave, onNavigate }) {
     const color = getSubjectColor(cls.subject, subjects);
 
     return (
-      <button
-        key={cls.id}
-        className="btn-bounce bg-card rounded-[20px] shadow-sm p-4 text-left relative group"
-        onClick={() => onNavigate('class', cls.id)}
-      >
+      <div key={cls.id} className="relative">
         <button
-          className="absolute top-2 right-2 w-6 h-6 rounded-full bg-tag-noise/40 text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-          onClick={(e) => { e.stopPropagation(); setDeleteTarget(cls.id); }}
+          type="button"
+          className="btn-bounce h-full w-full bg-card rounded-[20px] shadow-sm p-4 text-left"
+          onClick={() => onNavigate('class', cls.id)}
         >
-          ✕
+          <span className="sr-only">{cls.grade}학년 {cls.classNum}반 열기</span>
+          <span aria-hidden="true" className="block text-2xl font-bold" style={{ color }}>{cls.grade}-{cls.classNum}</span>
+          <span className="block text-xs text-muted mt-1">{studentCount}명</span>
+          <span className="flex flex-wrap items-center gap-2 mt-2 text-xs">
+            <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: color + '30' }}>기록 {recordCount}</span>
+            {todayCount > 0 && (
+              <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: color + '25' }}>오늘 {todayCount}</span>
+            )}
+          </span>
         </button>
-        <p className="text-2xl font-bold" style={{ color }}>{cls.grade}-{cls.classNum}</p>
-        <p className="text-xs text-muted mt-1">{studentCount}명</p>
-        <div className="flex items-center gap-2 mt-2 text-xs">
-          <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: color + '30' }}>기록 {recordCount}</span>
-          {todayCount > 0 && (
-            <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: color + '25' }}>오늘 {todayCount}</span>
-          )}
-        </div>
-      </button>
+        <button
+          type="button"
+          aria-label={`${cls.grade}학년 ${cls.classNum}반 삭제`}
+          className="absolute top-2 right-2 w-8 h-8 rounded-full bg-tag-noise/30 hover:bg-tag-noise/60 text-text text-xs flex items-center justify-center transition-colors"
+          onClick={() => setDeleteTarget(cls.id)}
+        >
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
     );
   }
 
@@ -104,6 +110,8 @@ export default function HomeScreen({ data, onSave, onNavigate }) {
           ⚙️
         </button>
       </div>
+
+      <div className="mb-4"><UpdateHistory /></div>
 
       {/* Today count */}
       <div className="bg-card rounded-[24px] shadow-sm p-4 mb-4 flex items-center gap-3">

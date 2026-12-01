@@ -134,36 +134,40 @@ export default function ClassScreen({ cls, data, onSave, onNavigate }) {
               .sort((a, b) => b.date.localeCompare(a.date))[0];
 
             return (
-              <button
-                key={student.no}
-                className="btn-bounce w-full bg-card rounded-[16px] shadow-sm p-3 flex items-center gap-3 text-left"
-                onClick={() => onNavigate('student', cls.id, student.no)}
-              >
-                <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-white ${
-                  student.gender === 'F' ? 'bg-primary/70' : student.gender === 'M' ? 'bg-blue-300' : 'bg-muted/50'
-                }`}>
-                  {student.no}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-medium text-sm truncate">{student.name}</p>
-                  {lastRecord && (
-                    <p className="text-xs text-muted truncate">
-                      최근 {formatDate(lastRecord.date)} — {lastRecord.memo?.slice(0, 20) || '(메모 없음)'}
-                    </p>
-                  )}
-                </div>
-                {recordCount > 0 && (
-                  <span className="shrink-0 bg-accent/40 text-xs rounded-full px-2 py-0.5 font-medium">
-                    {recordCount}
-                  </span>
-                )}
+              <div key={student.no} className="relative">
                 <button
-                  className="shrink-0 text-muted/40 hover:text-red-400 text-sm"
-                  onClick={(e) => { e.stopPropagation(); deleteStudent(student.no); }}
+                  type="button"
+                  className="btn-bounce w-full bg-card rounded-[16px] shadow-sm p-3 pr-13 flex items-center gap-3 text-left"
+                  onClick={() => onNavigate('student', cls.id, student.no)}
                 >
-                  ✕
+                  <span className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-sm font-bold text-white ${
+                    student.gender === 'F' ? 'bg-primary/70' : student.gender === 'M' ? 'bg-blue-300' : 'bg-muted/50'
+                  }`}>
+                    {student.no}
+                  </span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-medium text-sm truncate">{student.name}</span>
+                    {lastRecord && (
+                      <span className="block text-xs text-muted truncate">
+                        최근 {formatDate(lastRecord.date)} — {lastRecord.memo?.slice(0, 20) || '(메모 없음)'}
+                      </span>
+                    )}
+                  </span>
+                  {recordCount > 0 && (
+                    <span className="shrink-0 bg-accent/40 text-xs rounded-full px-2 py-0.5 font-medium">
+                      {recordCount}
+                    </span>
+                  )}
                 </button>
-              </button>
+                <button
+                  type="button"
+                  aria-label={`${student.no}번 ${student.name} 삭제`}
+                  className="absolute top-1/2 right-3 -translate-y-1/2 w-8 h-8 rounded-full bg-tag-noise/30 hover:bg-tag-noise/60 text-text text-xs flex items-center justify-center transition-colors"
+                  onClick={() => deleteStudent(student.no)}
+                >
+                  <span aria-hidden="true">✕</span>
+                </button>
+              </div>
             );
           })}
         </div>
